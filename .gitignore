@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pdf
+
+venv/
+env/
+
+osrm_coordinates.csv 
+slsqp_final_challenge_optimizer.py
+race_summary_ipopt.npy
+soc_hist_base_ipopt.npy
+t_hist_base_ipopt.npy
+v_optimal_base_ipopt.npy
