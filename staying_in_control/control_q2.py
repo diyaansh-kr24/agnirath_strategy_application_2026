@@ -5,12 +5,6 @@ from matplotlib.patches import Rectangle
 import gymnasium as gym
 
 def render_cartpole(state_history, save_path="cartpole.mp4"):
-
-    """
-    Animates the CartPole simulation using the Agnirath color scheme.
-    state_history: array-like of shape (N, 4) containing [x, x_dot, theta, theta_dot] for each frame.
-    """
-    # Agnirath Branding Colors
     c_orange = '#E87722'
     c_dark   = '#0D0D0D'
     c_gray   = '#555555'
@@ -56,18 +50,15 @@ def render_cartpole(state_history, save_path="cartpole.mp4"):
         
         return cart, pole, pivot
 
-    # Create the animation (50 fps -> 20ms interval)
+    # Create the animation 
     ani = animation.FuncAnimation(fig, update, frames=len(state_history), 
                                   interval=20, blit=True)
-    
-    # Uncomment below to save as an MP4 (requires ffmpeg installed)
-    # ani.save(save_path, fps=50, extra_args=['-vcodec', 'libx264'])
-    
+        
     plt.tight_layout()
     plt.show()
 
-def get_pid_action(state, error_sum, kp = 100, ki = 1, kd = 20):
-    x, x_dot, theta, theta_dot = state
+def get_pid_action(state, error_sum, kp = 100, ki = 0.01, kd = 10):
+    _ , _ , theta, theta_dot = state
     error = theta
 
     error_sum += error 
